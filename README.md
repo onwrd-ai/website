@@ -4,8 +4,7 @@ The public site for Onwrd., hosted free on GitHub Pages from this repository
 (`github.com/onwrd-ai/website`). Plain HTML and CSS, no build step, no framework.
 Push to `main` and the site redeploys in about a minute.
 
-**Live now:** https://onwrd-ai.github.io/website/
-**Once the domain is connected:** https://onwrd.ca
+**Live:** https://onwrd.ca (the old https://onwrd-ai.github.io/website/ address redirects here)
 
 Pushing to `main` redeploys automatically. The Actions tab in the repo shows each
 deploy; it takes about a minute.
@@ -39,8 +38,8 @@ Search the files for each bracket and replace it. `grep -rn "\[" *.html` lists t
 - [ ] **`[BIO, …]`** in `index.html`: approve or rewrite the three-sentence draft and remove the brackets.
 - [ ] **`[Sample report page, anonymised]`** in `assessment.html`: a blurred screenshot of a real report once one exists. This is the top conversion lever.
 - [ ] **Headline**: the hero uses "Know where AI pays off in your business. And where it doesn't." Alternatives if you want to swap: "We fix the process before we automate it." · "AI that your team actually owns." · "The small-business AI partner who tells you what not to buy."
-- [ ] **Domain**: `onwrd.ca` registered at Porkbun (Dec 2026). In Porkbun DNS delete the default parking records (`ALIAS` → `pixie.porkbun.com` and the `*` `CNAME`), then add four `A` records for the root → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and a `CNAME` for `www` → `onwrd-ai.github.io`. Then in the GitHub repo: Settings → Pages → Custom domain → `onwrd.ca`, wait for the DNS check, tick Enforce HTTPS. No `CNAME` file is needed: the site deploys through the Actions workflow, which uses the Settings value.
-- [ ] After the domain is live, the `https://onwrd.ca/…` links in each page's `<head>`, in `sitemap.xml` and `robots.txt` are already correct. If you choose a different domain, search-and-replace `onwrd.ca`.
+- [x] **Domain** — done Dec 2026. `onwrd.ca` registered at Porkbun; DNS at Porkbun: four `A` records for the root → `185.199.108.153`, `.109.153`, `.110.153`, `.111.153` and `www` `CNAME` → `onwrd-ai.github.io` (parking records removed). Custom domain set in Settings → Pages, HTTPS enforced. No `CNAME` file needed: the Actions workflow deploy uses the Settings value. If DNS records change, GitHub re-checks and may reissue the certificate.
+- [x] The `https://onwrd.ca/…` links in each page's `<head>`, `sitemap.xml` and `robots.txt` already match the domain.
 
 ## How to change things
 
